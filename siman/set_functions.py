@@ -494,8 +494,8 @@ class InputSet():
         if not hasattr(self, 'setup'):
             self.setup = {}
 
-        if 'POTIM' in self.params:
-            self.setup['timestep'] = self.params['POTIM']
+        # if 'POTIM' in self.params:
+        #     self.setup['timestep'] = self.params['POTIM']
         # require fix
         # if 'KPOINTS' not in self.params.keys() and 'KSPACING' not in self.params.keys():
         #     self.vasp_params['KSPACING'] = 0.2

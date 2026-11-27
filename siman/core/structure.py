@@ -560,7 +560,7 @@ class Structure():
 
         return magnetic_all
 
-    def get_mag_tran(self, to_ox=None, silent=0, fmt='5.2f', extra_el=None):
+    def get_mag_tran(self, to_ox=None, silent=0, fmt='5.2f', extra_el=None, exclude_el=None):
         """
         Print formatted magnetic moments of transition elements, oxygen, sulfur,
         and provided extra elements.
@@ -579,13 +579,25 @@ class Structure():
         extra_el.append('O')
         extra_el.append('S')
 
+
+
         zels = [invert(el) for el in extra_el]
+        if exclude_el:
+            zels_excl = [invert(el) for el in exclude_el]
 
         l, mag_numbers = self.get_maglist(zels)
         keys = list(mag_numbers.keys())
+       
+        if exclude_el:
+            keys = list(set(keys) - set(zels_excl))
 
         if not silent:
             print('The following TM are found:', keys)
+
+        if self.magmom is None or len(self.magmom) == 0:
+            if not silent:
+                print("Warning: No magnetic moments found in self.magmom.")
+            return []
 
         magmom = np.array(self.magmom)
 
